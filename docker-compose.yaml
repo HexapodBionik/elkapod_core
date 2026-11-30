@@ -24,7 +24,9 @@ x-common: &common
 
 services:
   elkapod_core:
+    profiles: ["deploy"]
     <<: *common
+    container_name: elkapod-core-deploy
     volumes:
       - *vol-x11
       - *vol-shm
@@ -34,6 +36,7 @@ services:
   dev:
     <<: *common
     profiles: ["dev"]
+    container_name: elkapod-core-dev
     volumes:
       - *vol-x11
       - *vol-shm
